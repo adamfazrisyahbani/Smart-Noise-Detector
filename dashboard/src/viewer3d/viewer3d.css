@@ -1,0 +1,483 @@
+/* Gaya khusus modul Prototype 3D CNMS — dipakai bersama Alternatif A & Alternatif B */
+
+.viewer3d-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.viewer3d-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  color: #f8fafc;
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+.viewer3d-hero-eyebrow {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.viewer3d-hero h2,
+.viewer3d-hero h1 {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 1.32rem;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.viewer3d-hero-sub {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  font-style: italic;
+}
+
+.viewer3d-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.viewer3d-btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  padding: 0.48rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.viewer3d-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.viewer3d-notice {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  border-radius: 10px;
+  padding: 0.72rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.viewer3d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.viewer3d-stage-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dce2ea);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow, 0 1px 3px rgba(16, 24, 40, 0.08));
+}
+
+.viewer3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--border, #dce2ea);
+  background: #f8fafc;
+}
+
+.viewer3d-segmented {
+  display: inline-flex;
+  background: #e2e8f0;
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
+}
+
+.viewer3d-seg-btn {
+  border: none;
+  background: transparent;
+  padding: 0.38rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.viewer3d-seg-btn.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.viewer3d-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.viewer3d-slider-wrap input[type="range"] {
+  width: 110px;
+  accent-color: #1d4ed8;
+}
+
+.viewer3d-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.viewer3d-chip-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 7px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.viewer3d-chip-btn:hover {
+  background: #f1f5f9;
+}
+
+.viewer3d-chip-btn.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+.viewer3d-presets-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border-bottom: 1px solid var(--border, #dce2ea);
+  background: #ffffff;
+}
+
+.viewer3d-presets-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-right: 0.2rem;
+}
+
+.viewer3d-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 540px;
+  min-height: 360px;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f7 58%, #dbe4ef 100%);
+  touch-action: none;
+}
+
+.viewer3d-canvas-mount {
+  width: 100%;
+  height: 100%;
+}
+
+.viewer3d-status-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(241, 245, 249, 0.88);
+  color: #1e293b;
+  font-weight: 600;
+  z-index: 6;
+}
+
+.viewer3d-status-overlay.is-error {
+  color: #991b1b;
+  background: rgba(254, 242, 242, 0.95);
+}
+
+.viewer3d-hint-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-top: 1px solid var(--border, #dce2ea);
+  background: #f8fafc;
+  font-size: 0.79rem;
+  color: #475569;
+}
+
+.viewer3d-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.viewer3d-dot-confirmed,
+.viewer3d-dot-proposed {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-right: 4px;
+}
+
+.viewer3d-dot-confirmed {
+  background: #059669;
+}
+
+.viewer3d-dot-proposed {
+  background: #d97706;
+}
+
+/* Label 2D anti-tumpang-tindih */
+.viewer3d-leader-line {
+  fill: none;
+  stroke: rgba(51, 65, 85, 0.55);
+  stroke-width: 1.25;
+}
+
+.viewer3d-leader-line.is-selected {
+  stroke: #1d4ed8;
+  stroke-width: 2.2;
+}
+
+.viewer3d-leader-dot {
+  fill: #334155;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+
+.viewer3d-leader-dot.is-selected {
+  fill: #1d4ed8;
+}
+
+.viewer3d-label-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 162px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.93);
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.viewer3d-label-pill.status-confirmed {
+  border-left: 4px solid #059669;
+}
+
+.viewer3d-label-pill.status-proposed {
+  border-left: 4px solid #d97706;
+}
+
+.viewer3d-label-pill.is-selected {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1e40af;
+}
+
+/* Panel Inspeksi & Penjelasan */
+.viewer3d-inspector {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dce2ea);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow, 0 1px 3px rgba(16, 24, 40, 0.08));
+}
+
+.viewer3d-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border, #dce2ea);
+  background: #f8fafc;
+}
+
+.viewer3d-tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.7rem 0.5rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.viewer3d-tab-btn.active {
+  color: #1d4ed8;
+  background: #ffffff;
+  border-bottom-color: #1d4ed8;
+}
+
+.viewer3d-tab-body {
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  overflow-y: auto;
+  max-height: 615px;
+}
+
+.viewer3d-comp-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.viewer3d-comp-pill {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 0.34rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.viewer3d-comp-pill.active {
+  background: #eff6ff;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+.viewer3d-detail-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.viewer3d-detail-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #0f172a;
+}
+
+.viewer3d-status-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.viewer3d-status-tag.confirmed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.viewer3d-status-tag.proposed {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.viewer3d-meta-row {
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.viewer3d-meta-row strong {
+  color: #0f172a;
+}
+
+.viewer3d-notes-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.viewer3d-env-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.85rem;
+  background: #ffffff;
+}
+
+.viewer3d-env-card h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+@media (max-width: 1020px) {
+  .viewer3d-grid {
+    grid-template-columns: 1fr;
+  }
+  .viewer3d-canvas-wrap {
+    height: 430px;
+  }
+  .viewer3d-tab-body {
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .viewer3d-canvas-wrap {
+    height: 360px;
+  }
+  .viewer3d-label-pill {
+    max-width: 122px;
+    font-size: 0.68rem;
+  }
+}

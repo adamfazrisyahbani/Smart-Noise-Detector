@@ -1,0 +1,144 @@
+# Docker Compose untuk Campus Noise Monitoring System (CNMS)
+# Jalankan dari root repo setelah menyalin .env.example menjadi .env:
+#   docker compose --env-file .env -f infra/docker-compose.yml up --build
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: cnms-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -p 1883 -t 'cnms/healthcheck' -n"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db:
+    # PostgreSQL 16 standar sebagai default MVP yang ringan.
+    # Opsi TimescaleDB (timescale/timescaledb:latest-pg16) dicatat di docs/ROADMAP.md.
+    image: postgres:16-alpine
+    container_name: cnms-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cnms}
+      POSTGRES_USER: ${POSTGRES_USER:-cnms_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Silakan salin .env.example ke .env dan isi POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cnms_user} -d ${POSTGRES_DB:-cnms}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: cnms-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cnms_user}:${POSTGRES_PASSWORD:?Silakan isi POSTGRES_PASSWORD di .env}@db:5432/${POSTGRES_DB:-cnms}
+      MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:-cnms/v1}
+      MQTT_USERNAME: ${MQTT_USERNAME:-}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Silakan salin .env.example ke .env dan isi JWT_SECRET_KEY}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      JWT_ACCESS_TOKEN_EXPIRE_MINUTES: ${JWT_ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      OFFLINE_THRESHOLD_MINUTES: ${OFFLINE_THRESHOLD_MINUTES:-5}
+      OFFLINE_CHECK_INTERVAL_SECONDS: ${OFFLINE_CHECK_INTERVAL_SECONDS:-60}
+      FROZEN_SENSOR_WINDOW: ${FROZEN_SENSOR_WINDOW:-5}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173,http://127.0.0.1:5173}
+      SEED_ADMIN_USERNAME: ${SEED_ADMIN_USERNAME:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      SEED_VIEWER_USERNAME: ${SEED_VIEWER_USERNAME:-}
+      SEED_VIEWER_PASSWORD: ${SEED_VIEWER_PASSWORD:-}
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  dashboard:
+    build:
+      context: ../dashboard
+      dockerfile: Dockerfile
+    container_name: cnms-dashboard
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:80/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  simulator:
+    build:
+      context: ../simulator
+      dockerfile: Dockerfile
+    container_name: cnms-simulator
+    profiles: ["sim"]
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    environment:
+      MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:-cnms/v1}
+      MQTT_USERNAME: ${MQTT_USERNAME:-}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-}
+
+  virtual-node:
+    build:
+      context: ../simulator
+      dockerfile: Dockerfile
+    container_name: cnms-virtual-node
+    profiles: ["sim"]
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    volumes:
+      - ../firmware:/firmware:ro
+    environment:
+      MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:-cnms/v1}
+      MQTT_USERNAME: ${MQTT_USERNAME:-}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-}
+    command: ["python", "-u", "virtual_node.py", "--mode", "loop", "--broker", "mosquitto", "--port", "1883", "--interval-s", "3", "--delay", "3"]
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+  postgres_data:

@@ -1,0 +1,13 @@
+{
+  "name": "cnms-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:glb": "node scripts/build_device_glb.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART CAMPUS NOISE MONITORING DEVICE — Prototype 3D Interaktif</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/src/viewer3d/viewer3d.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    .standalone-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .standalone-footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 0.5rem 0 1rem;
+    }
+    @media (max-width: 600px) {
+      .standalone-shell {
+        padding: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="standalone-shell">
+    <div id="standalone-viewer-root"></div>
+    <footer class="standalone-footer">
+      Prototype visualisasi produk IoT CNMS · Hanya untuk presentasi konsep fisik &amp; susunan komponen (bukan pengukuran suara tersertifikasi maupun desain manufaktur final).
+    </footer>
+  </main>
+  <script type="module" src="/product-3d-viewer/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNMS — Pemantau Estimasi Kebisingan Kampus (MVP)</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Halaman Login (tampil saat belum terautentikasi) -->
+    <main id="login-view" class="login-wrapper hidden" aria-label="Halaman Login">
+      <section class="login-card">
+        <div class="brand-header">
+          <span class="brand-badge">CNMS MVP</span>
+          <h1>Campus Noise Monitoring System</h1>
+          <p class="muted-text">
+            Sistem pemantau <strong>estimasi</strong> tingkat suara kampus (bukan pengukuran terkalibrasi).
+          </p>
+        </div>
+
+        <form id="login-form" class="stack-form">
+          <label class="field">
+            <span>Username</span>
+            <input id="login-username" name="username" type="text" required autocomplete="username" placeholder="Masukkan username" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan password" />
+          </label>
+          <div id="login-error" class="error-banner hidden" role="alert"></div>
+          <button id="login-submit" type="submit" class="btn btn-primary">Masuk</button>
+        </form>
+
+        <p class="api-hint" id="login-api-info">Menghubungi backend...</p>
+        <p class="api-hint" style="margin-top:0.65rem;">
+          <a href="/product-3d-viewer/" style="color:var(--primary);font-weight:600;text-decoration:none;">
+            Lihat Prototype Produk 3D (Tanpa Login) →
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <!-- Layout Utama Setelah Login -->
+    <div id="main-layout" class="main-layout hidden">
+      <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+        <div class="sidebar-brand">
+          <span class="brand-badge">CNMS MVP</span>
+          <h2>Noise Monitor</h2>
+          <p class="guardrail-caption">Estimasi tingkat suara (non-sertifikasi)</p>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-btn active" data-route="overview" type="button">Overview</button>
+          <button class="nav-btn" data-route="live" type="button">Live Monitoring</button>
+          <button class="nav-btn" data-route="devices" type="button">Perangkat</button>
+          <button class="nav-btn" data-route="historical" type="button">Historical</button>
+          <button class="nav-btn" data-route="alerts" type="button">Alert Center</button>
+          <button class="nav-btn" data-route="zones" type="button">Zona &amp; Ambang</button>
+          <button class="nav-btn" data-route="product-preview" type="button">Preview Produk 3D</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div id="user-pill" class="user-pill"></div>
+          <button id="logout-btn" type="button" class="btn btn-secondary btn-sm">Keluar</button>
+        </div>
+      </aside>
+
+      <div class="content-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="menu-toggle" type="button" class="btn btn-secondary btn-sm mobile-only" aria-label="Buka menu">☰ Menu</button>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <div class="topbar-right">
+            <span id="health-pill" class="status-pill neutral">Memeriksa API...</span>
+            <button id="refresh-btn" type="button" class="btn btn-secondary btn-sm">↻ Muat Ulang</button>
+          </div>
+        </header>
+
+        <div class="notice-strip" role="note">
+          <strong>Catatan Pengukuran:</strong> Seluruh angka dB pada dashboard ini adalah <strong>estimasi</strong> berdasarkan parameter kalibrasi perangkat, bukan alat ukur tersertifikasi. Data simulator ditandai badge <span class="badge badge-dummy">DATA DUMMY</span>.
+        </div>
+
+        <main id="view-container" class="view-container"></main>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
